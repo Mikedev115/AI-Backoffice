@@ -1,0 +1,137 @@
+/* Motion road: CSS transitions + keyframes; prefers-reduced-motion handled globally in app.css. */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Thai", "LINE Seed Sans TH", "Noto Sans Thai", system-ui, sans-serif;
+
+  --color-navy-900: #0f2137;
+  --color-navy-800: #173250;
+  --color-navy-700: #22466d;
+
+  --color-brand-600: #1f5fa8;
+  --color-brand-500: #2f7bc9;
+  --color-brand-100: #dbeafe;
+  --color-brand-50: #eff6ff;
+
+  --color-surface: #f5f7fa;
+  --color-ink: #16202c;
+  --color-muted: #526175;
+  --color-border: #d8e0ea;
+
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-soft: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-quick: 160ms;
+  --motion-normal: 240ms;
+  --motion-slow: 320ms;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.motion-rise {
+  animation: rise-in var(--motion-normal, 240ms) var(--ease-out-soft, cubic-bezier(0.23, 1, 0.32, 1)) both;
+}
+
+.motion-fade {
+  animation: fade-in var(--motion-normal, 240ms) ease both;
+}
+
+.motion-pop {
+  animation: pop-in var(--motion-normal, 240ms) var(--ease-out-soft, cubic-bezier(0.23, 1, 0.32, 1)) both;
+}
+
+.press {
+  transition:
+    transform var(--motion-quick, 160ms) var(--ease-out-soft, cubic-bezier(0.23, 1, 0.32, 1)),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.press:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+
+.stagger > * {
+  animation: rise-in var(--motion-normal, 240ms) var(--ease-out-soft, cubic-bezier(0.23, 1, 0.32, 1)) both;
+}
+
+.stagger > :nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.stagger > :nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.stagger > :nth-child(4) {
+  animation-delay: 120ms;
+}
+
+.stagger > :nth-child(5) {
+  animation-delay: 160ms;
+}

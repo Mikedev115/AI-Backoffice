@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+*.local
+
+# internal notes, client docs and local tooling — never published
+docs/
+code/
+.aetox/
